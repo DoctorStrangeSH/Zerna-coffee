@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зёрна — Спешелти-кофейня в центре Москвы</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Кастомные стили -->
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ========== НАВБАР ========== -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="bi bi-cup-hot-fill fs-3 me-2 text-accent"></i>
+                <span class="fw-bold fs-4 font-display">Зёрна</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                aria-controls="navbarMain" aria-expanded="false" aria-label="Открыть меню">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="#about">О нас</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Меню</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#booking">Бронирование</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reviews">Отзывы</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#shop">Мерч</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Контакты</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="btn btn-outline-accent rounded-pill position-relative" data-bs-toggle="modal"
+                            data-bs-target="#cartModal" id="cart-button">
+                            <i class="bi bi-bag fs-5"></i>
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-accent text-dark d-none"
+                                id="cart-count">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-accent rounded-pill px-4" href="#booking">
+                            <i class="bi bi-calendar-check me-2"></i>Забронировать
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- ========== ГЕРОЙ ========== -->
+        <section id="hero" class="hero-section d-flex align-items-center">
+            <div class="hero-parallax"></div>
+            <div class="hero-overlay"></div>
+            <div class="container position-relative text-center text-white">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <span class="badge bg-accent bg-opacity-25 text-white rounded-pill px-3 py-2 mb-4">
+                            <i class="bi bi-star-fill me-2"></i>Лучшая кофейня 2026 по версии CoffeeFest
+                        </span>
+                        <h1 class="display-3 fw-bold font-display mb-3 hero-title">Кофе с <span
+                                class="text-accent">душой</span></h1>
+                        <p class="lead mb-4 text-white-75 fs-5">
+                            Спешелти-кофейня в центре Москвы. <br class="d-none d-md-block">
+                            Свежая обжарка, уютный интерьер и атмосфера, в которую хочется возвращаться.
+                        </p>
+                        <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+                            <a href="#menu" class="btn btn-accent btn-lg rounded-pill px-5 shadow-lg">
+                                <i class="bi bi-cup-hot me-2"></i>Смотреть меню
+                            </a>
+                            <a href="#booking" class="btn btn-outline-light btn-lg rounded-pill px-5">
+                                <i class="bi bi-calendar-check me-2"></i>Забронировать столик
+                            </a>
+                        </div>
+                        <div class="d-flex flex-wrap justify-content-center gap-4 text-white-75 small">
+                            <span><i class="bi bi-geo-alt-fill text-accent me-1"></i>ул. Покровка, 27</span>
+                            <span><i class="bi bi-clock-fill text-accent me-1"></i>Пн–Пт: 7:00 – 23:00</span>
+                            <span><i class="bi bi-clock-fill text-accent me-1"></i>Сб–Вс: 8:00 – 00:00</span>
+                            <span><i class="bi bi-telephone-fill text-accent me-1"></i>+7 (999) 888-77-66</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Анимированный пар от кофе -->
+            <div class="coffee-steam">
+                <div class="steam-particle steam-1">☕</div>
+                <div class="steam-particle steam-2">☕</div>
+                <div class="steam-particle steam-3">☕</div>
+                <div class="steam-particle steam-4">☕</div>
+                <div class="steam-particle steam-5">☕</div>
+            </div>
+
+            <div class="scroll-indicator">
+                <span class="small text-white-50 mb-2 d-block">Листай вниз</span>
+                <i class="bi bi-chevron-down text-accent fs-4"></i>
+            </div>
+        </section>
+
+        <!-- ========== О НАС ========== -->
+        <section id="about" class="py-5 bg-warm">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="badge bg-accent bg-opacity-25 text-coffee rounded-pill px-3 py-2 mb-3">
+                        <i class="bi bi-heart-fill me-2"></i>Наша история
+                    </span>
+                    <h2 class="fw-bold font-display display-5 mb-3">О кофейне</h2>
+                    <p class="lead text-muted mx-auto" style="max-width: 600px;">
+                        «Зёрна» — это не просто кофе. Это место, где рождаются идеи, встречаются друзья и начинается
+                        твой день.
+                    </p>
+                </div>
+                <div class="row align-items-center g-5 mb-5">
+                    <div class="col-lg-5">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80"
+                                alt="Интерьер кофейни Зёрна" class="img-fluid rounded-4 shadow-lg" loading="lazy">
+                            <div
+                                class="about-floating-card bg-white rounded-4 shadow-lg p-3 d-flex align-items-center gap-3">
+                                <div class="bg-accent bg-opacity-25 rounded-3 d-flex align-items-center justify-content-center"
+                                    style="width: 48px; height: 48px;"><i
+                                        class="bi bi-cup-hot-fill text-accent fs-4"></i></div>
+                                <div>
+                                    <p class="fw-bold mb-0 small">Свежая обжарка</p>
+                                    <p class="text-muted mb-0 small">Каждые 3 дня</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <h3 class="fw-bold font-display mb-4">История, пропитанная ароматом кофе</h3>
+                        <p class="text-muted mb-3">В 2018 году два друга — бариста Андрей и кондитер Мария — решили
+                            открыть место, куда им самим хотелось бы приходить каждый день. Место, где кофе — не просто
+                            напиток, а повод для разговора.</p>
+                        <p class="text-muted mb-3">Мы сами отбираем зёрна у фермеров из Эфиопии, Колумбии и Коста-Рики,
+                            обжариваем их на собственном производстве и готовим с любовью в каждой чашке.</p>
+                        <p class="text-muted mb-4">За 8 лет мы выросли из маленькой кофейни на Покровке в сообщество из
+                            50 000+ гостей, но наша миссия осталась прежней — делать каждый день немного теплее.</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="https://placehold.co/48x48/C69C6D/white?text=А+М" alt="Основатели"
+                                class="rounded-circle" width="48" height="48">
+                            <div>
+                                <p class="fw-bold mb-0 small">Андрей и Мария</p>
+                                <p class="text-muted mb-0 small">Основатели «Зёрен»</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 text-center">
+                    <div class="col-6 col-md-3">
+                        <div class="p-4 bg-white rounded-4 shadow-sm">
+                            <p class="display-5 fw-bold text-coffee mb-1"><span class="counter" data-target="8">0</span>
+                            </p>
+                            <p class="text-muted small mb-0">лет с вами</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-4 bg-white rounded-4 shadow-sm">
+                            <p class="display-5 fw-bold text-coffee mb-1"><span class="counter"
+                                    data-target="40">0</span>+</p>
+                            <p class="text-muted small mb-0">сортов кофе</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-4 bg-white rounded-4 shadow-sm">
+                            <p class="display-5 fw-bold text-coffee mb-1"><span class="counter"
+                                    data-target="50000">0</span>+</p>
+                            <p class="text-muted small mb-0">довольных гостей</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-4 bg-white rounded-4 shadow-sm">
+                            <p class="display-5 fw-bold text-coffee mb-1"><span class="counter"
+                                    data-target="12">0</span></p>
+                            <p class="text-muted small mb-0">бариста в команде</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== МЕНЮ ========== -->
+        <section id="menu" class="py-5 bg-cream">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="badge bg-accent bg-opacity-25 text-coffee rounded-pill px-3 py-2 mb-3"><i
+                            class="bi bi-cup-hot-fill me-2"></i>Наше меню</span>
+                    <h2 class="fw-bold font-display display-5 mb-3">Что мы готовим</h2>
+                    <p class="lead text-muted mx-auto" style="max-width: 550px;">От классического эспрессо до авторских
+                        десертов — всё из свежих ингредиентов.</p>
+                </div>
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="menu-filters"></div>
+                <div class="row g-4" id="menu-cards"></div>
+            </div>
+        </section>
+
+        <!-- ========== БРОНИРОВАНИЕ ========== -->
+        <section id="booking" class="py-5 bg-warm">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="badge bg-accent bg-opacity-25 text-coffee rounded-pill px-3 py-2 mb-3"><i
+                            class="bi bi-calendar-check-fill me-2"></i>Бронирование</span>
+                    <h2 class="fw-bold font-display display-5 mb-3">Забронируй столик</h2>
+                    <p class="lead text-muted mx-auto" style="max-width: 500px;">Мы сохраним лучший столик для тебя. Это
+                        бесплатно и займёт меньше минуты.</p>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <form id="booking-form" class="bg-white rounded-4 shadow-sm p-4 p-md-5" novalidate>
+                            <div class="mb-3">
+                                <label for="booking-name" class="form-label fw-semibold small"><i
+                                        class="bi bi-person me-1 text-accent"></i>Ваше имя</label>
+                                <input type="text" class="form-control rounded-pill px-4 py-2" id="booking-name"
+                                    placeholder="Владислав" required>
+                                <div class="invalid-feedback">Пожалуйста, укажите имя</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="booking-phone" class="form-label fw-semibold small"><i
+                                        class="bi bi-telephone me-1 text-accent"></i>Телефон</label>
+                                <input type="tel" class="form-control rounded-pill px-4 py-2" id="booking-phone"
+                                    placeholder="+7 (999) 123-45-67" required>
+                                <div class="invalid-feedback">Укажите номер в формате +7 (999) 123-45-67</div>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="booking-date" class="form-label fw-semibold small"><i
+                                            class="bi bi-calendar3 me-1 text-accent"></i>Дата</label>
+                                    <input type="date" class="form-control rounded-pill px-4 py-2" id="booking-date"
+                                        required>
+                                    <div class="invalid-feedback">Выберите дату</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="booking-time" class="form-label fw-semibold small"><i
+                                            class="bi bi-clock me-1 text-accent"></i>Время</label>
+                                    <select class="form-select rounded-pill px-4 py-2" id="booking-time" required>
+                                        <option value="" selected disabled>Выберите время</option>
+                                        <option value="08:00">08:00</option>
+                                        <option value="08:30">08:30</option>
+                                        <option value="09:00">09:00</option>
+                                        <option value="09:30">09:30</option>
+                                        <option value="10:00">10:00</option>
+                                        <option value="10:30">10:30</option>
+                                        <option value="11:00">11:00</option>
+                                        <option value="11:30">11:30</option>
+                                        <option value="12:00">12:00</option>
+                                        <option value="12:30">12:30</option>
+                                        <option value="13:00">13:00</option>
+                                        <option value="13:30">13:30</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="14:30">14:30</option>
+                                        <option value="15:00">15:00</option>
+                                        <option value="15:30">15:30</option>
+                                        <option value="16:00">16:00</option>
+                                        <option value="16:30">16:30</option>
+                                        <option value="17:00">17:00</option>
+                                        <option value="17:30">17:30</option>
+                                        <option value="18:00">18:00</option>
+                                        <option value="18:30">18:30</option>
+                                        <option value="19:00">19:00</option>
+                                        <option value="19:30">19:30</option>
+                                        <option value="20:00">20:00</option>
+                                        <option value="20:30">20:30</option>
+                                        <option value="21:00">21:00</option>
+                                    </select>
+                                    <div class="invalid-feedback">Выберите время</div>
+                                </div>
+                            </div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label for="booking-guests" class="form-label fw-semibold small"><i
+                                            class="bi bi-people me-1 text-accent"></i>Количество гостей</label>
+                                    <select class="form-select rounded-pill px-4 py-2" id="booking-guests" required>
+                                        <option value="" selected disabled>Выберите</option>
+                                        <option value="1">1 гость</option>
+                                        <option value="2">2 гостя</option>
+                                        <option value="3">3 гостя</option>
+                                        <option value="4">4 гостя</option>
+                                        <option value="5">5 гостей</option>
+                                        <option value="6">6 гостей</option>
+                                        <option value="7">7 гостей</option>
+                                        <option value="8">8+ гостей</option>
+                                    </select>
+                                    <div class="invalid-feedback">Укажите количество гостей</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="booking-seat" class="form-label fw-semibold small"><i
+                                            class="bi bi-geo-alt me-1 text-accent"></i>Где сидеть?</label>
+                                    <select class="form-select rounded-pill px-4 py-2" id="booking-seat">
+                                        <option value="any">Любое место</option>
+                                        <option value="window">У окна</option>
+                                        <option value="terrace">На террасе</option>
+                                        <option value="bar">У барной стойки</option>
+                                        <option value="sofa">На диване</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="booking-comment" class="form-label fw-semibold small"><i
+                                        class="bi bi-chat-dots me-1 text-accent"></i>Особые пожелания</label>
+                                <textarea class="form-control rounded-4 px-4 py-2" id="booking-comment" rows="2"
+                                    placeholder="Повод, аллергии, предпочтения..."></textarea>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-accent btn-lg rounded-pill shadow-sm"
+                                    id="booking-submit"><i class="bi bi-calendar-check me-2"></i>Забронировать
+                                    столик</button>
+                            </div>
+                            <p class="text-center text-muted small mt-3 mb-0"><i
+                                    class="bi bi-shield-check me-1"></i>Нажимая кнопку, вы соглашаетесь с правилами
+                                бронирования</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ОТЗЫВЫ ========== -->
+        <section id="reviews" class="py-5 bg-cream">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="badge bg-accent bg-opacity-25 text-coffee rounded-pill px-3 py-2 mb-3"><i
+                            class="bi bi-star-fill me-2"></i>Отзывы</span>
+                    <h2 class="fw-bold font-display display-5 mb-3">Что говорят гости</h2>
+                    <p class="lead text-muted mx-auto" style="max-width: 500px;">Нам доверяют более 50 000 человек. Вот
+                        что они думают о «Зёрнах».</p>
+                </div>
+                <div class="mb-5">
+                    <h4 class="fw-bold font-display mb-3 text-center"><i
+                            class="bi bi-camera me-2 text-accent"></i>Загляни в нашу кофейню</h4>
+                    <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner rounded-4 overflow-hidden shadow-sm">
+                            <div class="carousel-item active"><img
+                                    src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80"
+                                    class="d-block w-100 gallery-img" alt="Интерьер кофейни"></div>
+                            <div class="carousel-item"><img
+                                    src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1200&q=80"
+                                    class="d-block w-100 gallery-img" alt="Приготовление кофе"></div>
+                            <div class="carousel-item"><img
+                                    src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1200&q=80"
+                                    class="d-block w-100 gallery-img" alt="Кофейные напитки"></div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel"
+                            data-bs-slide="prev"><span
+                                class="carousel-control-prev-icon bg-dark bg-opacity-50 rounded-circle p-3"
+                                aria-hidden="true"></span></button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel"
+                            data-bs-slide="next"><span
+                                class="carousel-control-next-icon bg-dark bg-opacity-50 rounded-circle p-3"
+                                aria-hidden="true"></span></button>
+                    </div>
+                </div>
+                <div class="row g-4" id="reviews-cards"></div>
+                <div class="text-center mt-5">
+                    <button class="btn btn-outline-accent rounded-pill px-5 py-3" data-bs-toggle="modal"
+                        data-bs-target="#reviewModal"><i class="bi bi-pencil-square me-2"></i>Оставить отзыв</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== МАГАЗИН ========== -->
+        <section id="shop" class="py-5 bg-warm">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="badge bg-accent bg-opacity-25 text-coffee rounded-pill px-3 py-2 mb-3"><i
+                            class="bi bi-bag-heart-fill me-2"></i>Магазин</span>
+                    <h2 class="fw-bold font-display display-5 mb-3">Мерч и кофе с собой</h2>
+                    <p class="lead text-muted mx-auto" style="max-width: 500px;">Захвати частичку «Зёрен» домой — от
+                        свежего зерна до авторского мерча.</p>
+                </div>
+                <div class="row g-4" id="shop-cards"></div>
+            </div>
+        </section>
+
+        <!-- ========== КАРТА ЛОЯЛЬНОСТИ ========== -->
+        <section id="loyalty" class="py-5 bg-cream">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="badge bg-accent bg-opacity-25 text-coffee rounded-pill px-3 py-2 mb-3">
+                        <i class="bi bi-gift-fill me-2"></i>Карта гостя
+                    </span>
+                    <h2 class="fw-bold font-display display-5 mb-3">Кофе в подарок</h2>
+                    <p class="lead text-muted mx-auto" style="max-width: 500px;">
+                        Собирай «зёрна» за каждый заказ и получай любимые напитки бесплатно.
+                    </p>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+                            <div class="row align-items-center">
+                                <div class="col-md-6 text-center mb-4 mb-md-0">
+                                    <div
+                                        class="loyalty-card bg-darker text-white rounded-4 p-4 position-relative overflow-hidden">
+                                        <div class="loyalty-card-shine"></div>
+                                        <p class="small text-white-50 mb-1">Карта гостя</p>
+                                        <h4 class="font-display fw-bold mb-3">Зёрна Club</h4>
+                                        <div class="d-flex justify-content-center gap-2 mb-3" id="loyalty-stamps">
+                                            <!-- JS -->
+                                        </div>
+                                        <p class="small mb-0">
+                                            <span id="loyalty-count">0</span> из 8 зёрен собрано
+                                        </p>
+                                        <div class="progress mt-2" style="height: 6px;">
+                                            <div class="progress-bar bg-accent" id="loyalty-progress"
+                                                style="width: 0%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="fw-bold mb-3">Как это работает?</h5>
+                                    <div class="d-flex gap-3 mb-3">
+                                        <div class="bg-accent bg-opacity-25 rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                                            style="width: 36px; height: 36px;"><i
+                                                class="bi bi-1-circle-fill text-accent"></i></div>
+                                        <div>
+                                            <p class="fw-semibold mb-0 small">Совершай заказы</p>
+                                            <p class="text-muted small mb-0">Каждый заказ = 1 зерно</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3 mb-3">
+                                        <div class="bg-accent bg-opacity-25 rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                                            style="width: 36px; height: 36px;"><i
+                                                class="bi bi-2-circle-fill text-accent"></i></div>
+                                        <div>
+                                            <p class="fw-semibold mb-0 small">Собери 8 зёрен</p>
+                                            <p class="text-muted small mb-0">Отмечайся в приложении или на кассе</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3 mb-3">
+                                        <div class="bg-accent bg-opacity-25 rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                                            style="width: 36px; height: 36px;"><i
+                                                class="bi bi-3-circle-fill text-accent"></i></div>
+                                        <div>
+                                            <p class="fw-semibold mb-0 small">Получи подарок</p>
+                                            <p class="text-muted small mb-0">Любой напиток на выбор — бесплатно!</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-accent rounded-pill px-4" id="add-stamp-btn">
+                                        <i class="bi bi-plus-lg me-2"></i>Добавить зерно
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== КОНТАКТЫ ========== -->
+        <section id="contact" class="py-5 bg-darker text-white">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="badge bg-accent bg-opacity-25 text-white rounded-pill px-3 py-2 mb-3"><i
+                            class="bi bi-geo-alt-fill me-2"></i>Контакты</span>
+                    <h2 class="fw-bold font-display display-5 mb-3">Где нас найти</h2>
+                    <p class="lead text-white-75 mx-auto" style="max-width: 500px;">Ждём тебя в гости каждый день.
+                        Приходи за настроением и вкусным кофе!</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="bg-white bg-opacity-10 rounded-4 p-4 p-md-5 h-100 backdrop-blur">
+                            <div class="mb-4">
+                                <div class="d-flex align-items-start gap-3 mb-4">
+                                    <div class="bg-accent rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                                        style="width: 48px; height: 48px;"><i class="bi bi-geo-alt-fill fs-5"></i></div>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Адрес</h6>
+                                        <p class="text-white-75 small mb-0">Москва, ул. Покровка, 27</p>
+                                        <p class="text-white-50 small mb-0">м. Чистые пруды (3 мин пешком)</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-start gap-3 mb-4">
+                                    <div class="bg-accent rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                                        style="width: 48px; height: 48px;"><i class="bi bi-clock-fill fs-5"></i></div>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Часы работы</h6>
+                                        <p class="text-white-75 small mb-0">Пн–Пт: 7:00 – 23:00</p>
+                                        <p class="text-white-75 small mb-0">Сб–Вс: 8:00 – 00:00</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-start gap-3 mb-4">
+                                    <div class="bg-accent rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                                        style="width: 48px; height: 48px;"><i class="bi bi-telephone-fill fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Телефон</h6><a href="tel:+79998887766"
+                                            class="text-white-75 small text-decoration-none">+7 (999) 888-77-66</a>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-start gap-3 mb-4">
+                                    <div class="bg-accent rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                                        style="width: 48px; height: 48px;"><i class="bi bi-envelope-fill fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Email</h6><a href="mailto:hello@zerna.coffee"
+                                            class="text-white-75 small text-decoration-none">hello@zerna.coffee</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <h6 class="fw-bold mb-3">Мы в соцсетях</h6>
+                            <div class="d-flex gap-3">
+                                <a href="#"
+                                    class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                                    style="width: 42px; height: 42px;"><i class="bi bi-telegram"></i></a>
+                                <a href="#"
+                                    class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                                    style="width: 42px; height: 42px;" title="VK">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.862-.523-2.049-1.723-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C5.49 11.578 4 7.71 4 7.372c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.847 2.456 2.27 4.61 2.863 4.61.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.17.136-.34.356-.34h2.744c.305 0 .407.17.407.542v2.896c0 .305.136.407.22.407.203 0 .373-.119.746-.491 1.152-1.287 1.982-3.287 1.982-3.287.102-.22.305-.423.745-.423h1.744c.508 0 .61.271.508.643-.22 1.017-2.354 4.032-2.354 4.032-.186.305-.254.44 0 .78.186.254.796.78 1.202 1.27.745.847 1.321 1.558 1.473 2.05.17.49-.102.744-.576.744z" />
+                                    </svg>
+                                </a>
+                                <a href="#"
+                                    class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                                    style="width: 42px; height: 42px;"><i class="bi bi-instagram"></i></a>
+                                <a href="#"
+                                    class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                                    style="width: 42px; height: 42px;"><i class="bi bi-geo-alt"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="rounded-4 overflow-hidden shadow-lg mb-4" style="min-height: 350px;"
+                            id="yandex-map">
+                            <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-secondary bg-opacity-25"
+                                style="min-height: 350px;">
+                                <div class="text-center text-white-50"><i
+                                        class="bi bi-map fs-1 d-block mb-2"></i><small>Карта загружается...</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white bg-opacity-10 rounded-4 p-4 backdrop-blur">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-envelope-paper-fill text-accent me-2"></i>Подпишись
+                                на новости</h6>
+                            <p class="text-white-75 small mb-3">Узнавай первым о новых сортах кофе, акциях и
+                                мероприятиях. Никакого спама — только вкусные новости раз в неделю.</p>
+                            <form class="d-flex gap-2" id="subscribe-form">
+                                <input type="email" class="form-control rounded-pill px-4 py-2"
+                                    placeholder="vladislav@example.com" required>
+                                <button type="submit" class="btn btn-accent rounded-pill px-4 flex-shrink-0"><i
+                                        class="bi bi-send-fill me-md-1"></i><span
+                                        class="d-none d-md-inline">Подписаться</span></button>
+                            </form>
+                            <div id="subscribe-status" class="small mt-2" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+   <!-- ========== ФУТЕР ========== -->
+<footer class="bg-darker text-white py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-2 mb-md-0">
+                <span class="fw-bold font-display fs-5">
+                    <i class="bi bi-cup-hot-fill me-2 text-accent"></i>Зёрна
+                </span>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <small class="text-secondary">© 2026 Зёрна. Все права защищены.</small>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- ========== Модалка: подтверждение бронирования ========== -->
+    <div class="modal fade" id="bookingSuccessModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-body text-center p-5">
+                    <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
+                        style="width: 80px; height: 80px;"><i class="bi bi-check-circle-fill text-success fs-1"></i>
+                    </div>
+                    <h4 class="fw-bold font-display mb-2">Столик забронирован!</h4>
+                    <p class="text-muted mb-4">Мы отправили подтверждение на телефон.<br>Ждём тебя <strong
+                            id="booking-confirm-date"></strong> в <strong id="booking-confirm-time"></strong>!</p>
+                    <button class="btn btn-accent rounded-pill px-5" data-bs-dismiss="modal">Отлично, спасибо!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Модалка: оставить отзыв ========== -->
+    <div class="modal fade" id="reviewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-header bg-cream border-0">
+                    <h5 class="fw-bold font-display mb-0"><i class="bi bi-star-fill text-accent me-2"></i>Оставить отзыв
+                    </h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="review-form">
+                        <div class="mb-3"><label class="form-label small fw-semibold">Ваше имя</label><input type="text"
+                                class="form-control rounded-pill px-3" placeholder="Владислав" required></div>
+                        <div class="mb-3"><label class="form-label small fw-semibold">Оценка</label>
+                            <div class="d-flex gap-1 fs-4" id="star-rating"><i class="bi bi-star text-muted star-select"
+                                    data-rating="1"></i><i class="bi bi-star text-muted star-select"
+                                    data-rating="2"></i><i class="bi bi-star text-muted star-select"
+                                    data-rating="3"></i><i class="bi bi-star text-muted star-select"
+                                    data-rating="4"></i><i class="bi bi-star text-muted star-select"
+                                    data-rating="5"></i></div><input type="hidden" id="review-rating" value="0">
+                        </div>
+                        <div class="mb-3"><label class="form-label small fw-semibold">Ваш отзыв</label><textarea
+                                class="form-control rounded-3 px-3" rows="3"
+                                placeholder="Расскажи о своих впечатлениях..." required></textarea></div>
+                        <button type="submit" class="btn btn-accent rounded-pill w-100"><i
+                                class="bi bi-send-fill me-2"></i>Отправить отзыв</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Модалка: корзина ========== -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-header bg-cream border-0">
+                    <h5 class="fw-bold font-display mb-0"><i class="bi bi-bag-fill text-accent me-2"></i>Корзина</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body p-4" id="cart-items">
+                    <div class="text-center py-5 text-muted" id="cart-empty"><i
+                            class="bi bi-bag-x fs-1 d-block mb-3"></i>
+                        <p class="mb-2">Корзина пуста</p><small>Добавь мерч или кофе, чтобы забрать с собой</small>
+                    </div>
+                    <div id="cart-list"></div>
+                </div>
+                <div class="modal-footer bg-cream border-0 d-none" id="cart-footer">
+                    <div class="w-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3"><span
+                                class="fw-bold fs-5">Итого:</span><span class="fw-bold fs-4 text-coffee"
+                                id="cart-total">0 ₽</span></div><button class="btn btn-accent rounded-pill w-100"
+                            id="checkout-btn"><i class="bi bi-credit-card me-2"></i>Оформить заказ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Кнопка «Наверх» ========== -->
+    <button id="scrollToTop" class="btn btn-accent rounded-circle shadow-lg" title="Наверх"><i
+            class="bi bi-chevron-up fs-5"></i></button>
+
+    <!-- ========== Онлайн-чат ========== -->
+    <button id="chatButton" class="btn btn-accent rounded-circle shadow-lg position-fixed" title="Чат с бариста">
+        <i class="bi bi-chat-dots-fill fs-4"></i>
+    </button>
+
+    <div id="chatWindow" class="position-fixed bg-white rounded-4 shadow-lg overflow-hidden">
+        <div class="bg-darker text-white p-3 d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <div class="bg-success rounded-circle" style="width: 10px; height: 10px;"></div>
+                <span class="fw-semibold small">Бариста Мария</span>
+            </div>
+            <button class="btn-close btn-close-white" id="chatClose"></button>
+        </div>
+        <div class="p-3" style="height: 250px; overflow-y: auto;" id="chatMessages">
+            <div class="d-flex gap-2 mb-3">
+                <div class="bg-cream rounded-3 p-2 small" style="max-width: 80%;">Привет! Я Мария, бариста «Зёрен». Чем
+                    могу помочь? ☕</div>
+            </div>
+        </div>
+        <div class="p-2 border-top d-flex gap-2">
+            <input type="text" class="form-control form-control-sm rounded-pill" id="chatInput"
+                placeholder="Напиши сообщение...">
+            <button class="btn btn-accent btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                style="width: 36px; height: 36px;" id="chatSend">
+                <i class="bi bi-send-fill small"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========== Тост-уведомления ========== -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+    <!-- ========== Скрипты ========== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=d8e59a70-957e-4901-8a97-d25b76148bb3"
+        type="text/javascript"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- ========== Параллакс ========== -->
+    <script>
+        const parallaxEl = document.querySelector('.hero-parallax');
+        if (parallaxEl) {
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                const heroSection = document.querySelector('.hero-section');
+                const heroHeight = heroSection.offsetHeight;
+                if (scrollY <= heroHeight) {
+                    parallaxEl.style.transform = `translateY(${scrollY * 0.4}px)`;
+                }
+            });
+        }
+        document.querySelector('.scroll-indicator')?.addEventListener('click', () => {
+            document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+    <!-- ========== Счётчики ========== -->
+    <script>
+        function initCounters() {
+            const counters = document.querySelectorAll('.counter');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.dataset.target);
+                        const duration = 2000;
+                        const start = performance.now();
+                        function update(now) {
+                            const elapsed = now - start;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            const current = Math.floor(target * eased);
+                            el.textContent = current.toLocaleString('ru-RU');
+                            if (progress < 1) { requestAnimationFrame(update); }
+                            else { el.textContent = target.toLocaleString('ru-RU'); }
+                        }
+                        requestAnimationFrame(update);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+            counters.forEach(c => observer.observe(c));
+        }
+        document.addEventListener('DOMContentLoaded', initCounters);
+    </script>
+
+    <!-- ========== Яндекс.Карты ========== -->
+    <script>
+        function initYandexMap() {
+            const mapContainer = document.getElementById('yandex-map');
+            if (!mapContainer) return;
+
+            function showFallback(message, isError = false) {
+                mapContainer.innerHTML = `
+                <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-secondary bg-opacity-10 rounded-4" style="min-height: 350px;">
+                    <div class="text-center p-4">
+                        <i class="bi ${isError ? 'bi-exclamation-triangle' : 'bi-map'} fs-1 d-block mb-2 ${isError ? 'text-warning' : 'text-white-50'}"></i>
+                        <p class="mb-2 ${isError ? 'text-white-75' : 'text-white-50'}"><strong>${message}</strong></p>
+                        <small class="text-white-50">ул. Покровка, 27<br>м. Чистые пруды (3 мин пешком)</small>
+                        <br>
+                        <a href="https://yandex.ru/maps/213/moscow/?ll=37.640000%2C55.760000&z=15&pt=37.640000,55.760000~coffeeshop" 
+                           target="_blank" 
+                           class="btn btn-outline-accent btn-sm mt-3 rounded-pill">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>Открыть в Яндекс.Картах
+                        </a>
+                    </div>
+                </div>
+            `;
+            }
+
+            let attempts = 0;
+            const maxAttempts = 20;
+
+            function waitForYmaps() {
+                attempts++;
+                if (typeof ymaps !== 'undefined') {
+                    ymaps.ready(() => {
+                        try {
+                            // 🔥 ВАЖНО: очищаем контейнер перед вставкой карты
+                            mapContainer.innerHTML = '';
+                            mapContainer.style.minHeight = '350px';
+
+                            const map = new ymaps.Map(mapContainer, {
+                                center: [55.760, 37.640],
+                                zoom: 15,
+                                controls: ['zoomControl', 'fullscreenControl']
+                            });
+
+                            const placemark = new ymaps.Placemark(
+                                [55.760, 37.640],
+                                {
+                                    hintContent: 'Кофейня «Зёрна»',
+                                    balloonContent: '<strong>Кофейня «Зёрна»</strong><br>ул. Покровка, 27<br>Пн–Пт: 7:00–23:00<br>Сб–Вс: 8:00–00:00'
+                                },
+                                {
+                                    preset: 'islands#redDotIcon'
+                                }
+                            );
+
+                            map.geoObjects.add(placemark);
+
+                            if (window.innerWidth < 768) {
+                                map.setZoom(14);
+                            }
+
+                        } catch (error) {
+                            console.warn('Ошибка инициализации карты:', error);
+                            showFallback('Не удалось загрузить карту', true);
+                        }
+                    });
+                } else if (attempts < maxAttempts) {
+                    setTimeout(waitForYmaps, 500);
+                } else {
+                    showFallback('Карта временно недоступна', true);
+                }
+            }
+
+            waitForYmaps();
+        }
+        document.addEventListener('DOMContentLoaded', () => { setTimeout(initYandexMap, 300); });
+    </script>
+
+    <!-- ========== Кнопка «Наверх» ========== -->
+    <script>
+        const scrollBtn = document.getElementById('scrollToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) { scrollBtn.classList.add('visible'); }
+            else { scrollBtn.classList.remove('visible'); }
+        });
+        scrollBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<!-- БРОНИРОВАНИЕ -->
+<section id="booking" class="py-5 bg-warm">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-accent bg-opacity-25 text-coffee rounded-pill px-3 py-2 mb-3"><i class="bi bi-calendar-check-fill me-2"></i>Бронирование</span>
+            <h2 class="fw-bold font-display display-5 mb-3">Забронируй столик</h2>
+            <p class="lead text-muted mx-auto" style="max-width: 500px;">Мы сохраним лучший столик для тебя. Это бесплатно и займёт меньше минуты.</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <form id="booking-form" class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+                    <div class="mb-3">
+                        <label for="booking-name" class="form-label fw-semibold small"><i class="bi bi-person me-1 text-accent"></i>Ваше имя</label>
+                        <input type="text" class="form-control rounded-pill px-4 py-2" id="booking-name" placeholder="Владислав" required>
+                        <div class="invalid-feedback">Пожалуйста, укажите имя</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="booking-phone" class="form-label fw-semibold small"><i class="bi bi-telephone me-1 text-accent"></i>Телефон</label>
+                        <input type="tel" class="form-control rounded-pill px-4 py-2" id="booking-phone" placeholder="+7 (999) 123-45-67" required>
+                        <div class="invalid-feedback">Укажите номер для связи</div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="booking-date" class="form-label fw-semibold small"><i class="bi bi-calendar3 me-1 text-accent"></i>Дата</label>
+                            <input type="date" class="form-control rounded-pill px-4 py-2" id="booking-date" required>
+                            <div class="invalid-feedback">Выберите дату</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="booking-time" class="form-label fw-semibold small"><i class="bi bi-clock me-1 text-accent"></i>Время</label>
+                            <select class="form-select rounded-pill px-4 py-2" id="booking-time" required>
+                                <option value="" selected disabled>Выберите время</option>
+                                <option value="08:00">08:00</option><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option><option value="12:00">12:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00">16:00</option><option value="17:00">17:00</option><option value="18:00">18:00</option><option value="19:00">19:00</option><option value="20:00">20:00</option><option value="21:00">21:00</option>
+                            </select>
+                            <div class="invalid-feedback">Выберите время</div>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="booking-guests" class="form-label fw-semibold small"><i class="bi bi-people me-1 text-accent"></i>Количество гостей</label>
+                            <select class="form-select rounded-pill px-4 py-2" id="booking-guests" required>
+                                <option value="" selected disabled>Выберите</option>
+                                <option value="1">1 гость</option><option value="2">2 гостя</option><option value="3">3 гостя</option><option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option><option value="7">7 гостей</option><option value="8">8+ гостей</option>
+                            </select>
+                            <div class="invalid-feedback">Укажите количество гостей</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="booking-seat" class="form-label fw-semibold small"><i class="bi bi-geo-alt me-1 text-accent"></i>Где сидеть?</label>
+                            <select class="form-select rounded-pill px-4 py-2" id="booking-seat">
+                                <option value="any">Любое место</option><option value="window">У окна</option><option value="terrace">На террасе</option><option value="bar">У барной стойки</option><option value="sofa">На диване</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="booking-comment" class="form-label fw-semibold small"><i class="bi bi-chat-dots me-1 text-accent"></i>Особые пожелания</label>
+                        <textarea class="form-control rounded-4 px-4 py-2" id="booking-comment" rows="2" placeholder="Повод, аллергии, предпочтения..."></textarea>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-accent btn-lg rounded-pill shadow-sm"><i class="bi bi-calendar-check me-2"></i>Забронировать столик</button>
+                    </div>
+                    <p class="text-center text-muted small mt-3 mb-0"><i class="bi bi-shield-check me-1"></i>Нажимая кнопку, вы соглашаетесь с правилами бронирования</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

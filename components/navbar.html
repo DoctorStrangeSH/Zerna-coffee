@@ -1,0 +1,36 @@
+<!-- НАВБАР -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <i class="bi bi-cup-hot-fill fs-3 me-2 text-accent"></i>
+            <span class="fw-bold fs-4 font-display">Зёрна</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" 
+                aria-controls="navbarMain" aria-expanded="false" aria-label="Открыть меню">
+            <i class="bi bi-list fs-2"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1">
+                <li class="nav-item"><a class="nav-link" href="#about">О нас</a></li>
+                <li class="nav-item"><a class="nav-link" href="#menu">Меню</a></li>
+                <li class="nav-item"><a class="nav-link" href="#booking">Бронирование</a></li>
+                <li class="nav-item"><a class="nav-link" href="#reviews">Отзывы</a></li>
+                <li class="nav-item"><a class="nav-link" href="#shop">Мерч</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Контакты</a></li>
+                <li class="nav-item ms-lg-2">
+                    <button class="btn btn-outline-accent rounded-pill position-relative" 
+                            data-bs-toggle="modal" data-bs-target="#cartModal" id="cart-button">
+                        <i class="bi bi-bag fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-accent text-dark d-none" 
+                              id="cart-count">0</span>
+                    </button>
+                </li>
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                    <a class="btn btn-accent rounded-pill px-4" href="#booking">
+                        <i class="bi bi-calendar-check me-2"></i>Забронировать
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

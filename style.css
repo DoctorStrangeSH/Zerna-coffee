@@ -1,0 +1,1393 @@
+/* ============================================
+           Зёрна — Спешелти-кофейня
+   ============================================ */
+
+/* ----- 1. ПЕРЕМЕННЫЕ ----- */
+:root {
+    --color-coffee: #5D4037;
+    --color-coffee-dark: #3E2723;
+    --color-accent: #C69C6D;
+    --color-cream: #FFF8E1;
+    --color-milk: #FAFAFA;
+    --color-warm-white: #FDFBF7;
+    
+    --bs-primary: #5D4037;
+    --bs-primary-rgb: 93, 64, 55;
+    
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    
+    --navbar-height: 80px;
+}
+
+/* ----- 2. БАЗОВЫЕ СТИЛИ ----- */
+body {
+    font-family: var(--font-body);
+    color: #3E2723;
+    background-color: var(--color-warm-white);
+    padding-top: var(--navbar-height);
+    overflow-x: hidden;
+}
+
+.font-display { font-family: var(--font-display); }
+
+/* ----- 3. НАВБАР ----- */
+#mainNav {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    height: var(--navbar-height);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+}
+
+.navbar-brand {
+    color: var(--color-coffee-dark) !important;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover { transform: scale(1.05); }
+
+.text-accent { color: var(--color-accent) !important; }
+
+#mainNav .nav-link {
+    color: var(--color-coffee-dark) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+#mainNav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 20px;
+    height: 2px;
+    background-color: var(--color-accent);
+    transition: transform 0.3s ease;
+}
+
+#mainNav .nav-link:hover::after,
+#mainNav .nav-link.active::after { transform: translateX(-50%) scaleX(1); }
+
+#mainNav .nav-link:hover { color: var(--color-accent) !important; }
+
+.navbar-toggler:focus { box-shadow: none; }
+
+/* ----- 4. КНОПКИ ----- */
+.btn-accent {
+    background-color: var(--color-accent);
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-accent:hover {
+    background-color: #b8885a;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(198, 156, 109, 0.4);
+}
+
+.btn-outline-accent {
+    border: 1.5px solid var(--color-accent);
+    color: var(--color-accent);
+    background: transparent;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-accent:hover {
+    background-color: var(--color-accent);
+    color: #ffffff;
+}
+
+.btn-accent:disabled,
+.btn-accent.disabled {
+    background-color: #b8885a;
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ----- 5. БАЗОВЫЕ СЕКЦИИ ----- */
+section {
+    scroll-margin-top: var(--navbar-height);
+    padding: 80px 0;
+}
+
+.bg-cream { background-color: var(--color-cream); }
+.bg-darker { background-color: var(--color-coffee-dark); }
+.bg-warm { background-color: var(--color-warm-white); }
+.text-coffee { color: var(--color-coffee) !important; }
+.text-white-75 { color: rgba(255, 255, 255, 0.75) !important; }
+.text-white-50 { color: rgba(255, 255, 255, 0.5) !important; }
+
+/* ----- 6. ГЕРОЙ ----- */
+.hero-section {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-parallax {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 130%;
+    background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    will-change: transform;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, 
+        rgba(62, 39, 35, 0.85) 0%, 
+        rgba(62, 39, 35, 0.7) 50%, 
+        rgba(62, 39, 35, 0.9) 100%);
+    z-index: 1;
+}
+
+.hero-section .container { z-index: 2; }
+
+.hero-title {
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.bg-accent { background-color: var(--color-accent) !important; }
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    text-align: center;
+    animation: bounceDown 2s ease-in-out infinite;
+    cursor: pointer;
+}
+
+@keyframes bounceDown {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(12px); }
+    60% { transform: translateX(-50%) translateY(6px); }
+}
+
+.btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+/* ----- 7. АНИМАЦИИ ----- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.hero-section .badge { animation: fadeInUp 0.8s ease forwards; }
+.hero-section h1 { animation: fadeInUp 0.8s ease 0.15s forwards; opacity: 0; }
+.hero-section .lead { animation: fadeInUp 0.8s ease 0.3s forwards; opacity: 0; }
+.hero-section .btn { animation: fadeInUp 0.8s ease 0.45s forwards; opacity: 0; }
+.hero-section .d-flex.flex-wrap.gap-4 { animation: fadeInUp 0.8s ease 0.6s forwards; opacity: 0; }
+
+/* ----- 8. О НАС ----- */
+.about-floating-card {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    max-width: 220px;
+    z-index: 2;
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+#about .bg-white {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#about .bg-white:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ----- 9. МЕНЮ ----- */
+.btn-filter {
+    background-color: #ffffff;
+    color: var(--color-coffee-dark);
+    border: 2px solid transparent;
+    border-radius: 50px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-filter:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.btn-filter.active {
+    background-color: var(--color-accent);
+    color: #ffffff;
+    border-color: var(--color-accent);
+    box-shadow: 0 4px 15px rgba(198, 156, 109, 0.35);
+}
+
+.menu-card {
+    border-radius: 20px !important;
+    transition: all 0.4s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12) !important;
+}
+
+.menu-card-img-wrapper {
+    overflow: hidden;
+    height: 220px;
+}
+
+.menu-card-img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.menu-card:hover .menu-card-img { transform: scale(1.1); }
+
+.menu-card .badge {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.add-to-cart-menu {
+    transition: all 0.3s ease;
+}
+
+.add-to-cart-menu:hover {
+    transform: scale(1.05);
+}
+
+/* ----- 10. БРОНИРОВАНИЕ ----- */
+#booking-form .form-control,
+#booking-form .form-select {
+    border: 1.5px solid #e0d5cc;
+    background-color: #fdfbf7;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+#booking-form .form-control:focus,
+#booking-form .form-select:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(198, 156, 109, 0.15);
+    background-color: #ffffff;
+}
+
+#booking-form .form-label { color: var(--color-coffee-dark); }
+
+#booking-form .is-invalid {
+    border-color: #dc3545 !important;
+    background-color: #fff5f5 !important;
+}
+
+#booking-form .invalid-feedback {
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+#bookingSuccessModal .modal-content { border: none; }
+
+#bookingSuccessModal .bg-success {
+    background-color: rgba(25, 135, 84, 0.1) !important;
+}
+
+/* ----- 11. ОТЗЫВЫ И ГАЛЕРЕЯ ----- */
+.gallery-img {
+    height: 350px;
+    object-fit: cover;
+}
+
+/* Контейнер отзывов — горизонтальный скролл */
+#reviews-cards {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 16px !important;
+    padding-bottom: 20px !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    cursor: grab;
+}
+
+#reviews-cards::-webkit-scrollbar {
+    display: none !important;
+}
+
+#reviews-cards:active {
+    cursor: grabbing;
+}
+
+/* Карточка отзыва */
+#reviews-cards .col-md-6 {
+    flex: 0 0 auto !important;
+    width: 340px !important;
+    max-width: 340px !important;
+    scroll-snap-align: start !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    animation: none !important;
+    opacity: 1 !important;
+}
+
+.review-card {
+    border-radius: 20px !important;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.review-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Скролл-контролы для отзывов */
+.reviews-scroll-hint {
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    transition: opacity 0.3s ease;
+}
+
+.reviews-scroll-hint span {
+    display: inline-block;
+    width: 40px;
+    height: 4px;
+    background-color: var(--color-accent);
+    border-radius: 4px;
+    opacity: 0.5;
+    animation: scrollHintPulse 2s ease-in-out infinite;
+}
+
+.reviews-scroll-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+.reviews-scroll-arrow {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 1.5px solid var(--color-accent);
+    color: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.reviews-scroll-arrow:hover {
+    background-color: var(--color-accent);
+    color: #fff;
+}
+
+.reviews-scroll-arrow:active {
+    transform: scale(0.92);
+}
+
+.star-select {
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.star-select:hover { transform: scale(1.3); }
+
+#reviewModal .modal-header { 
+    border-radius: 16px 16px 0 0; 
+}
+
+#reviewModal .modal-content {
+    border: none;
+}
+
+/* Карусель */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.carousel:hover .carousel-control-prev,
+.carousel:hover .carousel-control-next {
+    opacity: 1;
+}
+
+/* ----- 12. МАГАЗИН ----- */
+.shop-card {
+    border-radius: 20px !important;
+    transition: all 0.4s ease;
+}
+
+.shop-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12) !important;
+}
+
+.shop-card-img-wrapper {
+    overflow: hidden;
+    height: 240px;
+}
+
+.shop-card-img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.shop-card:hover .shop-card-img { transform: scale(1.1); }
+
+.add-to-cart-shop { 
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.add-to-cart-shop:active {
+    transform: scale(0.95);
+}
+
+.add-to-cart-shop.btn-success {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+#cart-count {
+    font-size: 0.6rem;
+    padding: 0.3em 0.5em;
+    min-width: 18px;
+    text-align: center;
+}
+
+.cart-qty-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.cart-qty-btn:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #ffffff;
+}
+
+.cart-remove-btn {
+    opacity: 0.6;
+    transition: all 0.2s ease;
+}
+
+.cart-remove-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* ----- 13. КАРТА ЛОЯЛЬНОСТИ ----- */
+.loyalty-card {
+    position: relative;
+    min-height: 280px;
+    overflow: hidden;
+}
+
+.loyalty-card-shine {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, 
+        transparent 40%, 
+        rgba(255, 255, 255, 0.08) 50%, 
+        transparent 60%);
+    animation: cardShine 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes cardShine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.loyalty-stamp {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: all 0.4s ease;
+}
+
+.loyalty-stamp.filled {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #3E2723;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(198, 156, 109, 0.4);
+    animation: stampPop 0.4s ease;
+}
+
+@keyframes stampPop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1.1); }
+}
+
+.loyalty-stamp.filled i {
+    animation: fadeIn 0.3s ease;
+}
+
+/* ----- 14. КОНТАКТЫ ----- */
+.backdrop-blur { 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#yandex-map {
+    min-height: 300px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+#subscribe-form .form-control {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+#subscribe-form .form-control::placeholder { 
+    color: rgba(255, 255, 255, 0.5); 
+}
+
+#subscribe-form .form-control:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(198, 156, 109, 0.2);
+    color: #ffffff;
+}
+
+/* Соцсети в контактах */
+.btn-outline-light {
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(198, 156, 109, 0.3);
+}
+
+/* ----- 15. ФУТЕР ----- */
+footer a {
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--color-accent) !important;
+}
+
+/* ----- 16. КНОПКА «НАВЕРХ» ----- */
+#scrollToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1050;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    border: none;
+}
+
+#scrollToTop.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#scrollToTop:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(198, 156, 109, 0.5) !important;
+}
+
+/* ----- 17. ОНЛАЙН-ЧАТ ----- */
+#chatButton {
+    bottom: 90px;
+    right: 30px;
+    z-index: 1045;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 2s ease-in-out infinite;
+    border: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(198, 156, 109, 0.4); }
+    50% { box-shadow: 0 0 0 15px rgba(198, 156, 109, 0); }
+}
+
+#chatWindow {
+    bottom: 90px;
+    right: 100px;
+    width: 320px;
+    max-height: 450px;
+    z-index: 1045;
+    display: none;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+#chatWindow.open {
+    display: flex;
+    flex-direction: column;
+    animation: scaleIn 0.3s ease;
+}
+
+#chatMessages::-webkit-scrollbar {
+    width: 4px;
+}
+
+#chatMessages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#chatMessages::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 10px;
+}
+
+/* Индикатор набора текста */
+.typing-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #999;
+    margin: 0 2px;
+    animation: typingBounce 1.2s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+}
+
+/* ----- 18. ПАР ОТ КОФЕ ----- */
+.coffee-steam {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.steam-particle {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0;
+    animation: steamUp 4s ease-in-out infinite;
+}
+
+.steam-1 { animation-delay: 0s; left: -60px; }
+.steam-2 { animation-delay: 0.8s; left: -30px; }
+.steam-3 { animation-delay: 1.6s; left: 0px; }
+.steam-4 { animation-delay: 2.4s; left: 30px; }
+.steam-5 { animation-delay: 3.2s; left: 60px; }
+
+@keyframes steamUp {
+    0% { 
+        opacity: 0; 
+        transform: translateY(0) scale(0.8) rotate(0deg); 
+    }
+    20% { 
+        opacity: 0.6; 
+    }
+    50% { 
+        opacity: 0.3; 
+        transform: translateY(-60px) scale(1.2) rotate(5deg); 
+    }
+    100% { 
+        opacity: 0; 
+        transform: translateY(-120px) scale(0.8) rotate(-5deg); 
+    }
+}
+
+/* ----- 19. ТОСТ-УВЕДОМЛЕНИЯ ----- */
+.toast {
+    border-radius: 12px !important;
+    border: none !important;
+    min-width: 250px;
+}
+
+.toast.bg-accent {
+    color: #3E2723;
+}
+
+.toast .btn-close {
+    filter: invert(1);
+}
+
+.toast.bg-accent .btn-close {
+    filter: none;
+}
+
+.toast-container {
+    z-index: 1060;
+}
+
+/* ----- 20. МОДАЛЬНЫЕ ОКНА ----- */
+.modal-content {
+    border: none;
+}
+
+.modal-backdrop {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.modal.show .modal-dialog {
+    animation: scaleIn 0.3s ease;
+}
+
+/* ----- 21. КАСТОМНЫЙ СКРОЛЛБАР ----- */
+::-webkit-scrollbar { 
+    width: 8px; 
+}
+
+::-webkit-scrollbar-track { 
+    background: var(--color-cream); 
+}
+
+::-webkit-scrollbar-thumb { 
+    background: var(--color-accent); 
+    border-radius: 10px; 
+}
+
+::-webkit-scrollbar-thumb:hover { 
+    background: #b8885a; 
+}
+
+/* ----- 22. СЕЛЕКЦИЯ ТЕКСТА ----- */
+::selection { 
+    background-color: var(--color-accent); 
+    color: #ffffff; 
+}
+
+::-moz-selection { 
+    background-color: var(--color-accent); 
+    color: #ffffff; 
+}
+
+/* ----- 23. ПЛАВНЫЙ СКРОЛЛ ----- */
+html { 
+    scroll-behavior: smooth; 
+}
+
+/* ----- 24. ФОКУС ДЛЯ ДОСТУПНОСТИ ----- */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* ----- 25. СПИННЕР ЗАГРУЗКИ ----- */
+.spinner-border {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    vertical-align: -0.125em;
+    border: 0.15em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spinnerBorder 0.75s linear infinite;
+}
+
+@keyframes spinnerBorder {
+    to { transform: rotate(360deg); }
+}
+
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+/* ----- 26. ПРОГРЕСС-БАР ----- */
+.progress {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.progress-bar {
+    border-radius: 10px;
+    transition: width 0.6s ease;
+}
+
+/* ----- 27. БЕЙДЖИ ----- */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+/* ----- 28. КАРТОЧКИ ----- */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ----- 29. ИЗОБРАЖЕНИЯ ----- */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ============================================
+   ГОРИЗОНТАЛЬНЫЙ СКРОЛЛ ДЛЯ МОБИЛЬНЫХ
+   ============================================ */
+
+/* Индикатор прокрутки */
+.scroll-hint {
+    display: none;
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    transition: opacity 0.3s ease;
+}
+
+.scroll-hint span {
+    display: inline-block;
+    width: 40px;
+    height: 4px;
+    background-color: var(--color-accent);
+    border-radius: 4px;
+    opacity: 0.5;
+    animation: scrollHintPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollHintPulse {
+    0%, 100% { opacity: 0.3; width: 32px; }
+    50% { opacity: 0.7; width: 48px; }
+}
+
+/* Стрелки прокрутки */
+.scroll-arrows {
+    display: none;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+.scroll-arrow {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 1.5px solid var(--color-accent);
+    color: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.scroll-arrow:hover {
+    background-color: var(--color-accent);
+    color: #fff;
+}
+
+.scroll-arrow:active {
+    transform: scale(0.92);
+}
+
+/* ----- 30. АДАПТИВ ----- */
+@media (max-width: 1200px) {
+    .hero-section h1 {
+        font-size: 3rem !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    #mainNav .navbar-collapse {
+        background-color: rgba(255, 255, 255, 0.98);
+        padding: 1.5rem;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+    
+    #mainNav .nav-link { 
+        padding: 0.75rem 1rem !important;
+        font-size: 1.1rem;
+        border-radius: 12px;
+        margin-bottom: 2px;
+    }
+    
+    #mainNav .nav-link:active {
+        background-color: rgba(198, 156, 109, 0.1);
+    }
+    
+    #mainNav .nav-link::after { 
+        display: none; 
+    }
+    
+    .navbar-nav .btn {
+        width: 100%;
+        text-align: center;
+        margin-top: 0.5rem;
+    }
+    
+    .navbar-nav .position-relative {
+        display: flex;
+        justify-content: center;
+    }
+    
+    #cart-button {
+        width: 100%;
+    }
+    
+    .about-floating-card { 
+        right: 0; 
+        bottom: -15px; 
+        max-width: 180px; 
+    }
+    
+    .hero-section h1 {
+        font-size: 2.5rem !important;
+    }
+    
+    #chatWindow {
+        right: 10px;
+        width: calc(100vw - 20px);
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    section { 
+        padding: 50px 0; 
+    }
+    
+    .hero-section { 
+        min-height: 80vh;
+        text-align: center;
+    }
+    
+    .hero-section h1 { 
+        font-size: 2rem !important; 
+    }
+    
+    .hero-section .lead { 
+        font-size: 0.95rem !important; 
+    }
+    
+    .hero-section .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .hero-section .d-flex.flex-wrap.gap-4 {
+        flex-direction: column;
+        gap: 0.5rem !important;
+        align-items: center;
+    }
+    
+    .hero-parallax { 
+        background-position: 65% center; 
+    }
+    
+    .hero-section .badge {
+        font-size: 0.75rem;
+    }
+    
+    /* О нас */
+    .about-floating-card { 
+        position: static;
+        max-width: 100%; 
+        margin-top: 1rem; 
+        margin-bottom: 1rem;
+    }
+    
+    #about .display-5 {
+        font-size: 1.8rem !important;
+    }
+    
+    /* Галерея */
+    .gallery-img { 
+        height: 200px; 
+    }
+    
+    /* Отзывы — карточки уже */
+    #reviews-cards .col-md-6 {
+        width: 300px !important;
+        max-width: 300px !important;
+    }
+    
+    .review-card .card-body {
+        padding: 1.25rem !important;
+    }
+    
+    /* Фильтры меню — горизонтальный скролл */
+    #menu-filters {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        justify-content: flex-start !important;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    
+    #menu-filters::-webkit-scrollbar {
+        display: none;
+    }
+    
+    #menu-filters .btn-filter {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        font-size: 0.85rem;
+        padding: 0.5rem 1.1rem;
+    }
+    
+    /* Горизонтальный скролл для меню и магазина */
+    #menu-cards,
+    #shop-cards {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 14px !important;
+        padding-bottom: 16px !important;
+        margin-left: -12px !important;
+        margin-right: -12px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+    
+    #menu-cards::-webkit-scrollbar,
+    #shop-cards::-webkit-scrollbar {
+        display: none !important;
+    }
+    
+    #menu-cards .menu-item,
+    #shop-cards .col-md-6 {
+        flex: 0 0 auto !important;
+        width: 275px !important;
+        max-width: 275px !important;
+        scroll-snap-align: start !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        animation: none !important;
+        opacity: 1 !important;
+    }
+    
+    .menu-card-img-wrapper {
+        height: 170px !important;
+    }
+    
+    .shop-card-img-wrapper {
+        height: 170px !important;
+    }
+    
+    .menu-card .card-body,
+    .shop-card .card-body {
+        padding: 1rem !important;
+    }
+    
+    .menu-card .card-title,
+    .shop-card .card-title {
+        font-size: 0.95rem !important;
+    }
+    
+    .menu-card .card-text,
+    .shop-card .card-text {
+        font-size: 0.78rem !important;
+    }
+    
+    .menu-card .text-coffee,
+    .shop-card .text-coffee {
+        font-size: 1rem !important;
+    }
+    
+    .menu-card .btn,
+    .shop-card .btn {
+        font-size: 0.8rem !important;
+        padding: 0.4rem 0.8rem !important;
+    }
+    
+    /* Показываем индикатор и стрелки */
+    .scroll-hint {
+        display: block;
+    }
+    
+    .scroll-arrows {
+        display: flex;
+    }
+    
+    /* Контакты */
+    #yandex-map { 
+        height: 250px; 
+        border-radius: 16px !important;
+        min-height: 250px !important;
+    }
+    
+    /* Форма бронирования */
+    #booking-form { 
+        padding: 1.25rem !important; 
+        border-radius: 20px !important;
+    }
+    
+    #booking-form .form-control,
+    #booking-form .form-select {
+        font-size: 0.9rem;
+    }
+    
+    /* Лояльность */
+    .loyalty-card {
+        min-height: auto;
+        padding: 1.5rem !important;
+    }
+    
+    .loyalty-stamp {
+        width: 32px;
+        height: 32px;
+        font-size: 0.75rem;
+    }
+    
+    /* Кнопки */
+    #scrollToTop { 
+        bottom: 20px; 
+        right: 20px; 
+        width: 44px; 
+        height: 44px; 
+    }
+    
+    #chatButton {
+        bottom: 75px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+    }
+    
+    #chatWindow {
+        bottom: 75px;
+        right: 10px;
+        width: calc(100vw - 20px);
+        max-width: 300px;
+    }
+    
+    .steam-particle {
+        font-size: 1rem;
+    }
+    
+    .steam-1 { left: -40px; }
+    .steam-2 { left: -20px; }
+    .steam-3 { left: 0px; }
+    .steam-4 { left: 20px; }
+    .steam-5 { left: 40px; }
+    
+    /* Футер */
+    footer .row {
+        text-align: center;
+    }
+    
+    footer .col-md-4.text-md-end {
+        text-align: center !important;
+        margin-top: 0.5rem;
+    }
+}
+
+@media (max-width: 374px) {
+    .hero-section h1 {
+        font-size: 1.6rem !important;
+    }
+    
+    .hero-section .lead {
+        font-size: 0.85rem !important;
+    }
+    
+    .btn {
+        font-size: 0.85rem;
+        padding: 0.5rem 1rem;
+    }
+    
+    .btn-lg {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .display-5 {
+        font-size: 1.5rem !important;
+    }
+    
+    #menu-cards .menu-item,
+    #shop-cards .col-md-6 {
+        width: 240px !important;
+        max-width: 240px !important;
+    }
+    
+    .menu-card-img-wrapper,
+    .shop-card-img-wrapper {
+        height: 150px !important;
+    }
+    
+    #menu-filters .btn-filter {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.8rem;
+    }
+    
+    #reviews-cards .col-md-6 {
+        width: 260px !important;
+        max-width: 260px !important;
+    }
+    
+    .loyalty-stamp {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* ----- 31. ПЕЧАТЬ ----- */
+@media print {
+    .navbar,
+    #scrollToTop,
+    #chatButton,
+    #chatWindow,
+    .coffee-steam,
+    .scroll-indicator,
+    .toast-container,
+    .scroll-hint,
+    .scroll-arrows,
+    .reviews-scroll-hint,
+    .reviews-scroll-arrows {
+        display: none !important;
+    }
+    
+    body {
+        padding-top: 0;
+    }
+    
+    section {
+        padding: 20px 0;
+        page-break-inside: avoid;
+    }
+    
+    .hero-section {
+        min-height: auto;
+    }
+    
+    .hero-overlay {
+        background: none;
+    }
+    
+    .hero-section * {
+        color: #000 !important;
+    }
+    
+    #reviews-cards {
+        display: block !important;
+        overflow: visible !important;
+    }
+    
+    #reviews-cards .col-md-6 {
+        width: 100% !important;
+        max-width: 100% !important;
+        page-break-inside: avoid;
+    }
+}
